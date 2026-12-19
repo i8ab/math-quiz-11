@@ -6,6 +6,8 @@
 <meta name="theme-color" content="#14315c">
 <title>كويز الرياضيات — الحادي عشر علمي</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16/dist/contrib/auto-render.min.js"></script>
 <style>
   :root{
     --navy:#14315c; --navy-2:#1e4176; --gold:#d4a13a;
@@ -273,7 +275,23 @@ function showResult(){
   document.getElementById('restart').addEventListener('click', start);
   window.scrollTo({top:0,behavior:'smooth'});
 }
-document.addEventListener('DOMContentLoaded', ()=>{ start(); });
+function loadFallbackKatex(){
+  if(window.renderMathInElement) { typeset(document.body); return; }
+  const css = document.createElement('link');
+  css.rel = 'stylesheet';
+  css.href = 'https://unpkg.com/katex@0.16.11/dist/katex.min.css';
+  document.head.appendChild(css);
+  const s1 = document.createElement('script');
+  s1.src = 'https://unpkg.com/katex@0.16.11/dist/katex.min.js';
+  s1.onload = () => {
+    const s2 = document.createElement('script');
+    s2.src = 'https://unpkg.com/katex@0.16.11/dist/contrib/auto-render.min.js';
+    s2.onload = () => typeset(document.body);
+    document.head.appendChild(s2);
+  };
+  document.head.appendChild(s1);
+}
+document.addEventListener('DOMContentLoaded', ()=>{ start(); setTimeout(loadFallbackKatex, 1200); });
 window.addEventListener('load', ()=>{ typeset(app); });
 </script>
 </body>
